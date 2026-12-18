@@ -1,0 +1,171 @@
+{
+  "actorSpecification": 1,
+  "title": "Singapore ACRA Corporate Registry & KYB Lookup (API + MCP)",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "uen": {
+        "type": "string",
+        "title": "UEN",
+        "examples": [
+          "197501215D"
+        ]
+      },
+      "entityName": {
+        "type": "string",
+        "title": "Entity name",
+        "examples": [
+          "SINGTEL INTERACTIVE PTE. LTD."
+        ]
+      },
+      "entityType": {
+        "type": "string",
+        "title": "Entity type",
+        "examples": [
+          "Local Company"
+        ]
+      },
+      "entityStatus": {
+        "type": "string",
+        "title": "Entity status",
+        "examples": [
+          "Live Company"
+        ]
+      },
+      "isLive": {
+        "type": "boolean",
+        "title": "Is live",
+        "examples": [
+          true
+        ]
+      },
+      "registrationDate": {
+        "type": "string",
+        "title": "Registration date",
+        "examples": [
+          "1975-07-11"
+        ]
+      },
+      "uenIssueDate": {
+        "type": "string",
+        "title": "UEN issue date",
+        "examples": [
+          "1975-07-11"
+        ]
+      },
+      "address": {
+        "type": "string",
+        "title": "Address",
+        "examples": [
+          "10 EUNOS ROAD 8, #07-31, SINGAPORE POST CENTRE, Singapore 408600"
+        ]
+      },
+      "postalCode": {
+        "type": "string",
+        "title": "Postal code",
+        "examples": [
+          "408600"
+        ]
+      },
+      "primarySsicCode": {
+        "type": "string",
+        "title": "Primary SSIC code",
+        "examples": [
+          "64202"
+        ]
+      },
+      "primarySsicDescription": {
+        "type": "string",
+        "title": "Primary SSIC description",
+        "examples": [
+          "INVESTMENT HOLDING"
+        ]
+      },
+      "secondarySsicCode": {
+        "type": "string",
+        "title": "Secondary SSIC code",
+        "examples": [
+          "82999"
+        ]
+      },
+      "issuanceAgency": {
+        "type": "string",
+        "title": "Issuance agency",
+        "examples": [
+          "ACRA"
+        ]
+      },
+      "sourceDatasetId": {
+        "type": "string",
+        "title": "Source dataset id",
+        "examples": [
+          "d_df7d2d661c0c11a7c367c9ee4bf896c1"
+        ]
+      },
+      "retrievedAt": {
+        "type": "string",
+        "title": "Retrieved at",
+        "examples": [
+          "2026-12-18T17:43:58.083Z"
+        ],
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "uen",
+      "entityName",
+      "entityType",
+      "entityStatus",
+      "isLive",
+      "registrationDate",
+      "uenIssueDate",
+      "address",
+      "postalCode",
+      "primarySsicCode",
+      "primarySsicDescription",
+      "secondarySsicCode",
+      "issuanceAgency",
+      "sourceDatasetId",
+      "retrievedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "uen",
+          "entityName",
+          "entityStatus",
+          "registrationDate",
+          "primarySsicCode",
+          "address"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "uen": {
+            "label": "UEN"
+          },
+          "entityName": {
+            "label": "Entity name"
+          },
+          "entityStatus": {
+            "label": "Entity status"
+          },
+          "registrationDate": {
+            "label": "Registration date"
+          },
+          "primarySsicCode": {
+            "label": "Primary SSIC code"
+          },
+          "address": {
+            "label": "Address"
+          }
+        }
+      }
+    }
+  }
+}

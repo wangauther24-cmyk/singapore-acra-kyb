@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "title": "Singapore ACRA Corporate Registry & KYB Lookup (API + MCP)",
+  "type": "object",
+  "description": "Find Singapore companies by name or UEN across 27 ACRA datasets. Filter by registration status and SSIC, then export deduplicated records with addresses and dates for supplier onboarding and KYB.",
+  "properties": {
+    "queries": {
+      "title": "Company name keywords",
+      "type": "array",
+      "description": "Search current names. Clear the example for UEN-only lookups.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "SINGTEL"
+      ]
+    },
+    "uens": {
+      "title": "Unique entity numbers",
+      "type": "array",
+      "description": "Exact 9 or 10 character UENs. Processed before names.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "namePrefixLetter": {
+      "title": "Known initial for UENs",
+      "type": "string",
+      "description": "Restrict all UEN lookups to this name partition. Enter A–Z or Others. Leave blank to scan all 27.",
+      "editor": "textfield"
+    },
+    "searchAllDatasets": {
+      "title": "Search all partitions",
+      "type": "boolean",
+      "description": "Include other partitions immediately in the name search. The global result limit still applies.",
+      "default": false
+    },
+    "statusFilter": {
+      "title": "Registration status",
+      "type": "string",
+      "description": "Live includes Live Company. Cancelled includes cancellation subtypes.",
+      "enum": [
+        "ALL",
+        "Live",
+        "Struck Off",
+        "Cancelled"
+      ],
+      "default": "ALL"
+    },
+    "ssicCode": {
+      "title": "SSIC code or prefix",
+      "type": "string",
+      "description": "Enter one to five digits to match either SSIC code.",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Stop after 300 or fewer unique records across the entire run.",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 5
+    }
+  },
+  "required": []
+}

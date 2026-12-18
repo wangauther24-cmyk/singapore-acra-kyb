@@ -1,0 +1,10 @@
+{
+  "name": "singapore-acra-kyb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"build": "tsc -p tsconfig.json", "start": "node dist/main.js", "test": "npm run build && node --test test/*.test.js"},
+  "dependencies": {"apify": "3.8.0"},
+  "devDependencies": {"typescript": "~5.9.3", "@types/node": "^22.0.0"}
+}
