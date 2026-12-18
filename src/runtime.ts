@@ -96,7 +96,11 @@ export async function run(defaults: Input, search: (input: Input) => AsyncIterab
         if (ppe && (!('actor-start' in pricing.perEventPrices) || !(event in pricing.perEventPrices)
             || 'apify-actor-start' in pricing.perEventPrices || 'apify-default-dataset-item' in pricing.perEventPrices))
             throw Error('Configure only the two custom PPE events documented in README before running.');
-        await deliver(search(input == null || Object.keys(input).length === 0 ? defaults : input), event, id, {
+        const hasSelector = input != null && ('queries' in input || 'uens' in input);
+        const effectiveInput = input == null || Object.keys(input).length === 0
+            ? defaults
+            : (hasSelector ? input : { ...defaults, ...input });
+        await deliver(search(effectiveInput), event, id, {
             remaining: name => ppe ? manager.calculateMaxEventChargeCountWithinLimit(name) : Infinity,
             charge: async (eventName, idempotencyKey) => {
                 if (!ppe) return { chargedCount: 1, eventChargeLimitReached: false };
